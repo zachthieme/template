@@ -1,0 +1,19 @@
+
+
+### Frontend Commands
+
+```bash
+make frontend       # Build React frontend (web/dist/)
+make dev            # Run Vite dev server + Go server concurrently
+make typecheck      # TypeScript type check
+make test-all       # Go + frontend tests
+make e2e            # Playwright end-to-end tests
+make mutate         # Stryker mutation testing
+```
+
+### Architecture Note
+
+Single Go binary serving a React SPA via `go:embed`. Frontend source is in `web/src/`. The dev server proxies `/api` to the Go backend.
+
+- `embed.go` — `//go:embed web/dist` for frontend assets
+- `web/` — React frontend (Vite + TypeScript)

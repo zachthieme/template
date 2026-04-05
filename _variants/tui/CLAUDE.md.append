@@ -1,0 +1,8 @@
+
+
+### TUI
+
+Uses Bubble Tea for the terminal UI.
+
+- `internal/tui/app.go` — Bubble Tea model (Init, Update, View)
+- `internal/tui/app_test.go` — TUI unit tests

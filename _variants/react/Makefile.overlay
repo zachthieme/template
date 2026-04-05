@@ -1,0 +1,30 @@
+frontend:
+	cd web && npm run build
+
+build: frontend
+	go build -o __BINARY__ .
+
+dev:
+	@echo "Starting dev servers..."
+	@cd web && npm run dev &
+	@go run . --dev
+	@wait
+
+test-all: test
+	cd web && npm test
+
+typecheck:
+	cd web && npx tsc --noEmit
+
+e2e: build
+	cd web && npx playwright test
+
+mutate:
+	cd web && npx stryker run
+
+lint: frontend
+	golangci-lint run ./...
+	cd web && npx eslint src/ --max-warnings 0
+
+ci: typecheck lint test-all e2e bench fuzz mutate check-scenarios
+	@echo "CI checks passed."

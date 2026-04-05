@@ -1,0 +1,40 @@
+  frontend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: cd web && npm ci
+      - name: Frontend tests
+        run: cd web && npm test -- --coverage
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: cd web && npm ci
+      - name: TypeScript check
+        run: cd web && npx tsc --noEmit
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: cd web && npm ci
+      - name: Install Playwright browsers
+        run: cd web && npx playwright install --with-deps
+      - name: Build and run E2E tests
+        run: make e2e
